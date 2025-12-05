@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" 
+      content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' *.vk.com *.userapi.com *.vk-cdn.net *.vkuseraudio.net *.vkuservideo.net;">
+    <title>Deutschland-Meter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="54382463">
+        <!-- Экран 1: Приветствие -->
+        <div id="screen-welcome" class="screen active">
+            <div class="logo">🇩🇪</div>
+            <h1>DEUTSCHLAND-METER</h1>
+            <p class="subtitle">Finde heraus, wie deutsch du wirklich bist!</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-user-tag"></i>
+                    <span>Dein deutscher Archetyp</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-city"></i>
+                    <span>Deine ideale Stadt</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Dein Deutschland-Score</span>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="showScreen('screen-instructions')">
+                TEST STARTEN <i class="fas fa-play"></i>
+            </button>
+            
+            <p class="hint">
+                <i class="fas fa-clock"></i> Dauer: 3-5 Minuten
+            </p>
+        </div>
+
+        <!-- Экран 2: Инструкции -->
+        <div id="screen-instructions" class="screen">
+            <h2><i class="fas fa-info-circle"></i> So funktioniert's</h2>
+            
+            <div class="instruction">
+                <div class="number">1</div>
+                <p>Beantworte 20 Fragen ehrlich über Alltag, Mentalität und Kultur</p>
+            </div>
+            
+            <div class="instruction">
+                <div class="number">2</div>
+                <p>Erhalte dein persönliches Ergebnis mit deinem deutschen Archetyp</p>
+            </div>
+            
+            <div class="instruction">
+                <div class="number">3</div>
+                <p>Teile dein Ergebnis mit Freunden und fordere sie heraus!</p>
+            </div>
+            
+            <button class="btn-primary" onclick="startQuiz()">
+                LOS GEHT'S! <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <button class="btn-secondary" onclick="showScreen('screen-welcome')">
+                <i class="fas fa-arrow-left"></i> Zurück
+            </button>
+        </div>
+
+        <!-- Экран 3: Тест -->
+        <div id="screen-quiz" class="screen">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+                <div class="progress-text" id="progress-text">Frage 1/20</div>
+            </div>
+            
+            <div class="question-container">
+                <h2 id="question-text">Lädt Frage...</h2>
+                <div id="answers-container" class="answers-grid"></div>
+            </div>
+            
+            <div class="quiz-controls">
+                <button class="btn-secondary" onclick="previousQuestion()" id="btn-prev">
+                    <i class="fas fa-arrow-left"></i> Zurück
+                </button>
+                <button class="btn-primary" onclick="nextQuestion()" id="btn-next">
+                    Weiter <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран 4: Результат -->
+        <div id="screen-result" class="screen">
+            <div class="result-header">
+                <div class="result-logo">🏆</div>
+                <h1>DEIN ERGEBNIS</h1>
+            </div>
+            
+            <div class="result-card">
+                <div class="archetype-badge" id="archetype-badge">
+                    <span class="archetype-emoji">📊</span>
+                    <span class="archetype-name" id="archetype-name">Lädt...</span>
+                </div>
+                
+                <div class="score-container">
+                    <div class="score-circle">
+                        <span class="score-value" id="score-value">0%</span>
+                    </div>
+                    <p class="score-label">Typisch Deutsch</p>
+                </div>
+                
+                <div class="city-match">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Deine Stadt: <strong id="city-name">Berlin</strong></span>
+                    <span class="match-percent" id="city-match">(92% Match)</span>
+                </div>
+                
+                <div class="archetype-description" id="archetype-description">
+                    Beschreibung wird geladen...
+                </div>
+            </div>
+            
+            <div class="result-actions">
+                <button class="btn-share" id="share-btn">
+    <i class="fas fa-share-alt"></i> TEILEN
+</button>
+                <button class="btn-challenge" onclick="challengeFriends()">
+                    <i class="fas fa-trophy"></i> FREUNDE HERAUSFORDERN
+                </button>
+                <button class="btn-restart" onclick="restartTest()">
+                    <i class="fas fa-redo"></i> NEUSTART
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
